@@ -1,5 +1,3 @@
-// Code your testbench here
-// or browse Examples
 `timescale 1ns / 1ps
 
 module rom_tb;
@@ -14,6 +12,12 @@ module rom_tb;
         .addr(addr),
         .data_out(data_out)
     );
+
+    // Waveform generation for GTKWave / EDA Playground
+    initial begin
+        $dumpfile("dump.vcd");
+        $dumpvars(0, rom_tb);
+    end
 
     // 100MHz clock signal (10ns period)
     always #5 clk = ~clk;
